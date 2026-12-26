@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Management App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Loan Management App</h1>
+      <p>Track borrowers, calculate EMI, and manage loan status easily.</p>
+    </header>
+
+    <section class="stats">
+      <div class="card">
+        <span>Total Loans</span>
+        <strong id="totalLoans">0</strong>
+      </div>
+      <div class="card">
+        <span>Total Amount</span>
+        <strong id="totalAmount">₹0</strong>
+      </div>
+      <div class="card">
+        <span>Pending</span>
+        <strong id="pendingLoans">0</strong>
+      </div>
+      <div class="card">
+        <span>Paid</span>
+        <strong id="paidLoans">0</strong>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Add New Loan</h2>
+      <form id="loanForm">
+        <input type="text" id="borrowerName" placeholder="Borrower Name" required />
+        <input type="number" id="loanAmount" placeholder="Loan Amount (₹)" min="1" required />
+        <input type="number" id="interestRate" placeholder="Annual Interest (%)" step="0.1" min="0" required />
+        <input type="number" id="tenureMonths" placeholder="Tenure (Months)" min="1" required />
+        <button type="submit">Add Loan</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>Loan Records</h2>
+        <input type="text" id="searchInput" placeholder="Search borrower..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Borrower</th>
+              <th>Amount</th>
+              <th>Rate</th>
+              <th>Tenure</th>
+              <th>Monthly EMI</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="loanTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
